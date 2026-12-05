@@ -4,7 +4,10 @@
 {
   imports = [
     ../nixpkgs.nix
+    ../shared/claude-desktop.nix
   ];
+
+  apps.claude-desktop.enable = true;
 
   # Automatic garbage collection (weekly, keep 7 days)
   nix = {

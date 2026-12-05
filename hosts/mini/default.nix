@@ -4,7 +4,10 @@
 {
   imports = [
     ../../modules/nixpkgs.nix
+    ../../modules/shared/claude-desktop.nix
   ];
+
+  apps.claude-desktop.enable = true;
 
   # Required for nix-darwin — do not change after initial setup
   system.stateVersion = 6;
@@ -61,7 +64,6 @@
     ];
     casks = [
       "calibre"
-      "claude"
       "docker-desktop"
       "element"
       "freecad"

@@ -16,13 +16,21 @@
       url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
+
+    # Claude Desktop official Linux beta (packaged from Anthropic's .deb).
+    # Its package expects nixpkgs-unstable attribute names, so follow unstable.
+    claude-desktop = {
+      url = "github:poeck/claude-desktop-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, home-manager, nix-darwin }: {
+  outputs = inputs@{ self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, home-manager, nix-darwin, ... }: {
 
     # NixOS hosts
     nixosConfigurations.mbp2015 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
       modules = [
         ./hosts/mbp2015
         home-manager.nixosModules.home-manager
@@ -39,6 +47,7 @@
     # macOS hosts
     darwinConfigurations.mini = nix-darwin.lib.darwinSystem {
       system = "aarch64-darwin";
+      specialArgs = { inherit inputs; };
       modules = [
         ./hosts/mini
         home-manager.darwinModules.home-manager
