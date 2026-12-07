@@ -17,7 +17,15 @@ in
       homebrew.casks = [ "claude" ];
     } else {
       environment.systemPackages = [
-        inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
+        # Electron can't detect a keyring under Hyprland (unknown desktop) and
+        # falls back to unencrypted storage, so logins aren't saved. Force the
+        # Secret Service backend (gnome-keyring, see modules/desktop/hyprland.nix).
+        # Patched into the existing wrapper so the .desktop launcher gets it too.
+        (inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.overrideAttrs (old: {
+          preFixup = (old.preFixup or "") + ''
+            gappsWrapperArgs+=(--add-flags "--password-store=gnome-libsecret")
+          '';
+        }))
       ];
     }
   );

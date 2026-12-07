@@ -30,6 +30,13 @@
     };
   };
 
+  # Secret storage (freedesktop Secret Service) for apps that save logins:
+  # Claude Desktop, VS Code, Chromium-based apps, etc. Unlocked with the
+  # login password via greetd PAM; seahorse is the GUI to inspect it.
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.greetd.enableGnomeKeyring = true;
+  programs.seahorse.enable = true;
+
   # OpenGL for Hyprland
   hardware.graphics.enable = true;
 
