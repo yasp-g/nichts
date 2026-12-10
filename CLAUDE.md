@@ -61,6 +61,17 @@ flake.nix                    # Entry point defining all hosts
 - **Never change `system.stateVersion`:** This is NOT the NixOS version; keep at initial install value
 - **Waybar reload:** Waybar doesn't auto-reload; restart with `pkill waybar && hyprctl dispatch exec waybar`
 
+## Deliberate Impurities (review periodically)
+
+Goal: keep the setup as pure-Nix as possible. Every exception below is intentional and must say why it exists and when to drop it. Don't add new ones without recording them here.
+
+- **`programs.nix-ld` on NixOS** (enabled in `modules/shared/claude-desktop.nix`, added 2026-12)
+  - **Why:** Claude Desktop (Linux) downloads its own Claude Code binary to `~/.config/Claude/claude-code/<version>/claude`, a generic dynamically linked executable that NixOS's stub-ld refuses to run (exit 127).
+  - **Why not use the Nix `claude-code`:** the app has no setting for this. It only runs a binary from its own download folder (or its bundled copy), checks it against a pinned version and sha256 checksum, and re-downloads on mismatch. So it can't be pointed at the store copy.
+  - **Cost:** nix-ld is system-wide, so *any* downloaded FHS binary now runs outside Nix (not pinned, not rolled back with generations).
+  - **Remove when:** Claude Desktop lets you choose the Claude Code binary, the Claude Desktop flake patches/bundles it, or we drop Claude Desktop on Linux. Alternative if it becomes a problem: an FHS-wrapped Claude Desktop (e.g. aaddrick's `claude-desktop-fhs`) to scope the impurity to one app.
+- **Homebrew casks on darwin** (`hosts/mini/default.nix`): only for apps with no working Nix darwin package (e.g. `claude`, `ghostty`).
+
 ## Secrets
 
 Secrets are gitignored (`secrets/`, `*.key`, `*.pem`). Never commit credentials.
