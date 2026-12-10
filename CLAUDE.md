@@ -34,6 +34,7 @@ flake.nix                    # Entry point defining all hosts
 ├── modules/                 # Reusable NixOS modules
 │   ├── core/               # Shared: timezone, users, base packages, GC
 │   ├── desktop/            # Hyprland, greetd, PipeWire, fonts
+│   ├── shared/             # Cross-platform app switches (apps.<name>.enable)
 │   └── nixpkgs.nix         # Mergeable unfree/insecure package options
 └── users/                   # Home Manager configs
     └── jasper/

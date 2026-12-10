@@ -4,10 +4,11 @@
 {
   imports = [
     ../nixpkgs.nix
-    ../shared/claude-desktop.nix
+    ../shared
   ];
 
   apps.claude-desktop.enable = true;
+  apps.teamviewer.enable = true;
 
   # Automatic garbage collection (weekly, keep 7 days)
   nix = {

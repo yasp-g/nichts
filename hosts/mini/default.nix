@@ -4,10 +4,11 @@
 {
   imports = [
     ../../modules/nixpkgs.nix
-    ../../modules/shared/claude-desktop.nix
+    ../../modules/shared
   ];
 
   apps.claude-desktop.enable = true;
+  apps.teamviewer.enable = true;
 
   # Required for nix-darwin — do not change after initial setup
   system.stateVersion = 6;
@@ -75,7 +76,6 @@
       "raspberry-pi-imager"
       "sqlectron"
       "steam"
-      "teamviewer-host"
       "realvnc-connect-viewer"
       "whatsapp"
       "zen"
