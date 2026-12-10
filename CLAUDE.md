@@ -52,6 +52,10 @@ flake.nix                    # Entry point defining all hosts
 - **Hardware:** Intel GPU, Broadcom WiFi (unfree drivers)
 - **User:** `jasper` with wheel, networkmanager, video groups
 - **Dotfiles:** Managed via Home Manager's `xdg.configFile`
+- **Where an app goes:**
+  - Same Nix package on both machines, user-level only → `users/jasper/common.nix`
+  - Installed differently per platform (e.g. Nix on NixOS, Homebrew cask on darwin) or needs a system service → `modules/shared/<app>.nix` exposing `apps.<app>.enable`, then enable it per host (currently: Claude Desktop, TeamViewer)
+  - One machine only → that host's config
 
 ## Nix-Specific Gotchas
 
