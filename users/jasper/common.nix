@@ -65,10 +65,14 @@
     };
   };
 
-  # GitHub CLI
-  xdg.configFile."gh" = {
-    source = ./common/gh;
-    recursive = true;
+  # GitHub CLI — config.yml is declarative; hosts.yml stays writable for `gh auth login`
+  programs.gh = {
+    enable = true;
+    settings = {
+      git_protocol = "https";
+      prompt = "enabled";
+      aliases.co = "pr checkout";
+    };
   };
 
   # Zed editor — settings only, conversations/prompts/themes are runtime data
