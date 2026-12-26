@@ -42,6 +42,9 @@
   # Networking
   networking.networkmanager.enable = true;
 
+  # Per-process bandwidth monitor; the module grants it packet-capture capabilities so it runs without sudo
+  programs.bandwhich.enable = true;
+
   # User account
   users.users.jasper = {
     isNormalUser = true;

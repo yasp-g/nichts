@@ -26,7 +26,8 @@ nix-collect-garbage -d
 - Unfree/insecure pkgs go in `allowedUnfreePackages` / `allowedInsecurePackages`
 
 ## WiFi (NetworkManager)
-Easiest: click the WiFi icon in the topbar → opens `nmtui`.
+Easiest: right-click the WiFi icon in the topbar → opens `nmtui`.
+Left-click it → opens `bandwhich` (live bandwidth per process / connection).
 
 CLI:
 ```bash

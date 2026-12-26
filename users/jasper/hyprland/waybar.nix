@@ -70,11 +70,13 @@
       };
 
       network = {
-        format-wifi = "󰤨 {essid}";
-        format-ethernet = "󰈀 {ipaddr}";
+        interval = 2;
+        format-wifi = "󰤨 {essid} 󰇚 {bandwidthDownBytes}";
+        format-ethernet = "󰈀 {ipaddr} 󰇚 {bandwidthDownBytes}";
         format-disconnected = "󰤭 Disconnected";
-        tooltip-format = "{ifname}: {ipaddr}/{cidr}";
-        on-click = "ghostty -e nmtui";
+        tooltip-format = "{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}";
+        on-click = "ghostty --class=bandwhich -e bandwhich";
+        on-click-right = "ghostty -e nmtui";
       };
 
       pulseaudio = {
