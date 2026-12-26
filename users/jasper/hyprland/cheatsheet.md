@@ -27,7 +27,8 @@ nix-collect-garbage -d
 
 ## WiFi (NetworkManager)
 Easiest: right-click the WiFi icon in the topbar → opens `nmtui`.
-Left-click it → opens `bandwhich` (live bandwidth per process / connection).
+Left-click it → opens `nethogs` (live bandwidth per process).
+(`bandwhich` is installed too, but shows only other devices' traffic on this Wi-Fi driver.)
 
 CLI:
 ```bash

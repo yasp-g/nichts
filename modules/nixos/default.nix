@@ -42,8 +42,16 @@
   # Networking
   networking.networkmanager.enable = true;
 
-  # Per-process bandwidth monitor; the module grants it packet-capture capabilities so it runs without sudo
+  # Per-process bandwidth monitors, wrapped with packet-capture capabilities so they run without sudo.
+  # nethogs is the one wired to Waybar: bandwhich always enables promiscuous mode, and on the
+  # Broadcom `wl` driver that shows other stations' traffic but drops this machine's own.
   programs.bandwhich.enable = true;
+  security.wrappers.nethogs = {
+    owner = "root";
+    group = "root";
+    capabilities = "cap_net_admin,cap_net_raw,cap_dac_read_search,cap_sys_ptrace+ep";
+    source = "${pkgs.nethogs}/bin/nethogs";
+  };
 
   # User account
   users.users.jasper = {

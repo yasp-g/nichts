@@ -75,7 +75,7 @@
         format-ethernet = "󰈀 {ipaddr} 󰇚 {bandwidthDownBytes}";
         format-disconnected = "󰤭 Disconnected";
         tooltip-format = "{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}";
-        on-click = "ghostty --class=bandwhich -e bandwhich";
+        on-click = "ghostty --class=nethogs -e nethogs";
         on-click-right = "ghostty -e nmtui";
       };
 
