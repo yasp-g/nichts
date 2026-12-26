@@ -26,8 +26,8 @@ nix-collect-garbage -d
 - Unfree/insecure pkgs go in `allowedUnfreePackages` / `allowedInsecurePackages`
 
 ## WiFi (NetworkManager)
-Easiest: right-click the WiFi icon in the topbar → opens `nmtui`.
-Left-click it → opens `nethogs` (live bandwidth per process).
+Easiest: click the WiFi icon in the topbar → opens `nmtui`.
+Right-click it → opens `nethogs` (live bandwidth per process).
 (`bandwhich` is installed too, but shows only other devices' traffic on this Wi-Fi driver.)
 
 CLI:
