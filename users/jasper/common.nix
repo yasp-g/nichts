@@ -12,7 +12,7 @@
     ripgrep          # fast grep
     tree
     rsync            # file sync
-    neofetch         # system info
+    fastfetch        # system info (replaces neofetch, removed in 26.05)
 
     # Daily-use tools
     chafa            # image to terminal
@@ -60,8 +60,8 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks."*" = {
-      addKeysToAgent = "yes";
+    settings."*" = {
+      AddKeysToAgent = "yes";
     };
   };
 

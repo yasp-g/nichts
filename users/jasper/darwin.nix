@@ -45,5 +45,5 @@
   xdg.configFile."aerospace/aerospace.toml".source = ./darwin/aerospace/aerospace.toml;
 
   # SSH — macOS-specific option (base config is in common.nix)
-  programs.ssh.matchBlocks."*".extraOptions.UseKeychain = "yes";
+  programs.ssh.settings."*".UseKeychain = "yes";
 }

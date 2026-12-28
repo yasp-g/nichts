@@ -41,7 +41,7 @@ in
 
   # Config files - merge themed modules
   xdg.configFile = {
-    "hypr/hyprland.conf".source = ./hyprland/hyprland.conf;
+    "hypr/hyprland.lua".source = ./hyprland/hyprland.lua;  # 0.57+: Lua only, .conf is ignored
     "hypr/hypridle.conf".source = ./hyprland/hypridle.conf;
     "wallpapers".source = ./hyprland/wallpapers;
     "wlogout/layout".source = ./hyprland/wlogout/layout;

@@ -39,7 +39,7 @@ flake.nix                    # Entry point defining all hosts
 └── users/                   # Home Manager configs
     └── jasper/
         ├── home.nix        # User packages, programs, dotfile mappings
-        ├── hypr/           # Hyprland & hyprlock configs
+        ├── hyprland/       # Hyprland (hyprland.lua), hypridle, hyprlock, waybar, wlogout
         ├── ghostty/        # Terminal config
         └── waybar/         # Status bar config & styling
 ```
@@ -64,7 +64,8 @@ flake.nix                    # Entry point defining all hosts
 - **Insecure packages:** Use `allowedInsecurePackages` list (same pattern)
 - **FHS binaries fail:** Standard Linux binaries won't work; use `nix-ld` or find Nix packages
 - **Never change `system.stateVersion`:** This is NOT the NixOS version; keep at initial install value
-- **Waybar reload:** Waybar doesn't auto-reload; restart with `pkill waybar && hyprctl dispatch exec waybar`
+- **Waybar reload:** Waybar doesn't auto-reload; restart with `pkill waybar && hyprctl dispatch 'hl.dsp.exec_cmd("waybar")'`
+- **Hyprland config is Lua (0.57+):** `users/jasper/hyprland/hyprland.lua`; the old `hyprland.conf` format is no longer read. `hyprctl dispatch` also takes Lua (`hyprctl dispatch 'hl.dsp.exit()'`), so scripts and other app configs need that form too. Use the wiki for the exact version (`hyprctl version`), e.g. https://wiki.hypr.land/0.57.0/
 
 ## Deliberate Impurities (review periodically)
 
@@ -83,7 +84,7 @@ Secrets are gitignored (`secrets/`, `*.key`, `*.pem`). Never commit credentials.
 
 ## Future: Unstable Package Candidates
 
-Currently using `nixos-25.11` (stable) for everything. These fast-moving packages are candidates for pulling from `nixpkgs-unstable` via overlay (like `aerospace` on darwin):
+Currently using the 26.11 stable release for everything (`nixos-26.11` on NixOS, `nixpkgs-26.11` on darwin; the `-darwin` channels were dropped in 26.11). These fast-moving packages are candidates for pulling from `nixpkgs-unstable` via overlay (like `aerospace` on darwin):
 
 **High priority:**
 - `claude-code`, `opencode` — AI tools with frequent updates

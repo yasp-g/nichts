@@ -24,7 +24,7 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd start-hyprland";  # 0.53+: watchdog launcher (bare Hyprland warns)
         user = "greeter";
       };
     };
@@ -53,11 +53,11 @@
     mako               # notifications
     networkmanagerapplet
     slurp              # region selection
-    swww               # animated wallpaper daemon
+    awww               # animated wallpaper daemon (renamed from swww in 26.05)
     waybar             # status bar
     wl-clipboard       # clipboard
     wofi               # app launcher
-    xfce.thunar        # file manager
+    thunar             # file manager (moved out of xfce.* in 26.05)
     yazi               # terminal file manager
   ];
 }

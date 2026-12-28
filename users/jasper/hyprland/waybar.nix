@@ -19,7 +19,7 @@
         format = "󰋖";
         tooltip = true;
         tooltip-format = "Alt + / — open cheatsheet";
-        on-click = "hyprctl dispatch togglespecialworkspace cheatsheet";
+        on-click = "hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"cheatsheet\")'";
       };
 
       "custom/power" = {

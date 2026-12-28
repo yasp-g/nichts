@@ -27,6 +27,7 @@
   allowedUnfreePackages = [
     "claude-code"
     "discord"
+    "discord-unwrapped"  # 26.11: Linux discord is an FHS wrapper around this
     "keymapp"
     "obsidian"
     "vscode"
