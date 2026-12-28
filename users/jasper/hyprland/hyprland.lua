@@ -286,15 +286,23 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 -- Alt pager: swap `glow -p` for `bat --paging=always --style=plain --language=markdown`
 -- (bat gives raw source with syntax highlighting; requires uncommenting `bat` in users/jasper/nixos.nix)
 local cheatsheet = "~/.config/nix-config/users/jasper/hyprland/cheatsheet.md"
+-- Ghostty classes must be valid GTK app IDs (at least one dot); Ghostty 1.4+ ignores
+-- an invalid one like plain "cheatsheet" and falls back to com.mitchellh.ghostty.
 -- Replaces the old `on-created-empty` workspace rule: launch the pager when the
--- special workspace is first created (empty). Float/size/center come from the rule below.
+-- special workspace is first created (empty). The exec rules apply by PID, like the
+-- old `[float; size 70% 70%; center]` prefix; the class rule below is the backup.
 hl.on("workspace.created", function(ws)
     if ws.name ~= "special:cheatsheet" or not ws.is_empty then return end
-    hl.exec_cmd(terminal .. " --class=cheatsheet -e glow -p " .. cheatsheet, { workspace = "special:cheatsheet" })
+    hl.exec_cmd(terminal .. " --class=ghostty.cheatsheet -e glow -p " .. cheatsheet, {
+        workspace = "special:cheatsheet",
+        float     = true,
+        size      = { "monitor_w*0.7", "monitor_h*0.7" },
+        center    = true,
+    })
 end)
 hl.window_rule({
     name   = "cheatsheet",
-    match  = { class = "^(cheatsheet)$" },
+    match  = { class = "^(ghostty\\.cheatsheet)$" },
     float  = true,
     size   = { "monitor_w*0.7", "monitor_h*0.7" },
     center = true,
@@ -304,7 +312,7 @@ hl.bind(mainMod .. " + slash", hl.dsp.workspace.toggle_special("cheatsheet"))
 -- nethogs (per-process bandwidth) — opened by right-clicking the Waybar network module
 hl.window_rule({
     name   = "nethogs",
-    match  = { class = "^(nethogs)$" },
+    match  = { class = "^(ghostty\\.nethogs)$" },  -- set by waybar.nix
     float  = true,
     size   = { "monitor_w*0.6", "monitor_h*0.6" },
     center = true,

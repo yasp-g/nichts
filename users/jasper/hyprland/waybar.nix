@@ -76,7 +76,7 @@
         format-disconnected = "󰤭 Disconnected";
         tooltip-format = "{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}";
         on-click = "ghostty -e nmtui";
-        on-click-right = "ghostty --class=nethogs -e nethogs";
+        on-click-right = "ghostty --class=ghostty.nethogs -e nethogs";  # class must contain a dot (GTK app ID)
       };
 
       pulseaudio = {
