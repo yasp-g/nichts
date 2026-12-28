@@ -26,7 +26,7 @@ in
       statix           # nix linter
 
       # GUI apps
-      breitbandmessung # german speed test
+      # breitbandmessung # german speed test — disabled: upstream 404s on the .deb nixpkgs 26.11 pins (3.12.1); re-enable once nixpkgs bumps it
       calibre          # ebook manager
       firefox
       ghostty

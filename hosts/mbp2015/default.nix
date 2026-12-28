@@ -40,7 +40,7 @@
   services.blueman.enable = true;
 
   # Hardware-specific unfree/insecure packages
-  allowedUnfreePackages = [ "broadcom-sta" "breitbandmessung" ];
+  allowedUnfreePackages = [ "broadcom-sta" ];  # add "breitbandmessung" back when re-enabling it in users/jasper/nixos.nix
   allowedInsecurePackages = [ "broadcom-sta" ];  # prefix-matched, survives kernel updates
 
   # Host-specific packages
