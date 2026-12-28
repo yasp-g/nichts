@@ -64,7 +64,7 @@ flake.nix                    # Entry point defining all hosts
 - **Insecure packages:** Use `allowedInsecurePackages` list (same pattern)
 - **FHS binaries fail:** Standard Linux binaries won't work; use `nix-ld` or find Nix packages
 - **Never change `system.stateVersion`:** This is NOT the NixOS version; keep at initial install value
-- **Waybar reload:** Waybar doesn't auto-reload; restart with `pkill waybar && hyprctl dispatch 'hl.dsp.exec_cmd("waybar")'`
+- **Waybar:** runs as Home Manager's `waybar.service` (started via `graphical-session.target`, which Hyprland 0.57+ activates), so don't also launch it from `hyprland.lua`. A rebuild reloads it when its config changes; to restart by hand use `systemctl --user restart waybar` (not `pkill` + relaunch, which leaves an unmanaged copy)
 - **Hyprland config is Lua (0.57+):** `users/jasper/hyprland/hyprland.lua`; the old `hyprland.conf` format is no longer read. `hyprctl dispatch` also takes Lua (`hyprctl dispatch 'hl.dsp.exit()'`), so scripts and other app configs need that form too. Use the wiki for the exact version (`hyprctl version`), e.g. https://wiki.hypr.land/0.57.0/
 
 ## Deliberate Impurities (review periodically)

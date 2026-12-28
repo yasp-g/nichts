@@ -22,7 +22,7 @@ nix-collect-garbage -d
 
 ## Gotchas
 - `git add` new files before rebuild (flakes ignore untracked)
-- Waybar won't hot-reload: `pkill waybar && hyprctl dispatch 'hl.dsp.exec_cmd("waybar")'`
+- Restart waybar: `systemctl --user restart waybar` (it's a systemd user service)
 - Unfree/insecure pkgs go in `allowedUnfreePackages` / `allowedInsecurePackages`
 
 ## WiFi (NetworkManager)

@@ -42,7 +42,8 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
     -- hl.exec_cmd(terminal)
     -- hl.exec_cmd("nm-applet")
-    hl.exec_cmd("waybar")
+    -- waybar: not started here. It runs as Home Manager's waybar.service, which
+    -- Hyprland 0.57+ starts via hyprland-session.target -> graphical-session.target.
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     -- awww (formerly swww) daemon runs in the foreground, so background it; otherwise `awww img`
