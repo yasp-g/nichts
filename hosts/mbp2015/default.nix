@@ -20,6 +20,8 @@
     # Broadcom WiFi
     kernelModules = [ "wl" ];
     extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
+    # bcma matches the BCM4360 by PCI ID and races wl at boot; if it wins, b43 fails and there is no WiFi
+    blacklistedKernelModules = [ "b43" "bcma" "ssb" "brcmsmac" "brcmfmac" ];
   };
 
   networking.hostName = "mbp2015";
