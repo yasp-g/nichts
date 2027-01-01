@@ -3,12 +3,11 @@
 # See: https://nikitabobko.github.io/AeroSpace/guide#config-version
 config-version = 2
 
-# Workspaces that stay alive even when empty. Version 1 inferred these from the
-# bindings below; version 2 needs them listed, so keep both in step.
+# Workspaces that stay alive even when empty: 1-5 plus the ones the app rules below use.
+# Any other workspace is created when its shortcut is used and goes away once empty.
 persistent-workspaces = [
-  "1", "2", "3", "4", "5", "6", "7", "8", "9",
-  "A", "B", "C", "D", "E", "G", "I", "M", "N", "O", "P",
-  "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",
+  "1", "2", "3", "4", "5",
+  "A", "C", "M", "N", "T", "W", "Z",
 ]
 
 # You can use it to add commands that run after login to macOS user session.
