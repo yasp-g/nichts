@@ -1,17 +1,15 @@
 # git.yazi
 [[plugin.prepend_fetchers]]
-id   = "git"
-name = "*"
-run  = "git"
+url   = "*"
+run   = "git"
+group = "git"
 
 [[plugin.prepend_fetchers]]
-id   = "git"
-name = "*/"
-run  = "git"
+url   = "*/"
+run   = "git"
+group = "git"
 
-# glow.yazi (markdown viewer)
-[plugin]
-prepend_previewers = [
-  { name = "*.md", run = "glow" },
-]
-
+# Markdown preview: glow via piper.yazi (glow.yazi crashes on yazi 26.9)
+[[plugin.prepend_previewers]]
+url = "*.md"
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'

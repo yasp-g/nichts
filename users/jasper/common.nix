@@ -50,11 +50,15 @@
     recursive = true;
   };
 
-  # Yazi — config files only, plugins managed by yazi's package manager
+  # Yazi — config files from the repo, plugins from nixpkgs so they match the yazi version
+  # (not `ya pkg`: it would leave unmanaged copies in ~/.config/yazi/plugins that go stale)
   xdg.configFile."yazi" = {
     source = ./common/yazi;
     recursive = true;
   };
+  xdg.configFile."yazi/plugins/git.yazi".source = pkgs.yaziPlugins.git;
+  xdg.configFile."yazi/plugins/piper.yazi".source = pkgs.yaziPlugins.piper;
+  xdg.configFile."yazi/plugins/full-border.yazi".source = pkgs.yaziPlugins.full-border;  # available, not enabled in init.lua
 
   # SSH (base config; macOS adds UseKeychain in darwin.nix)
   programs.ssh = {
